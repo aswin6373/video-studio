@@ -1,0 +1,16 @@
+{
+  "title":"3D template",
+  "template":"cinematic-3d",
+  "preset":"wide-fast",
+  "look":{"bloom":0.18,"vignette":0.36,"saturation":1.04,"grain":0.014},
+  "scenes":[
+    {"name":"Over the road","duration":3,"fadeIn":0.4,"camera":{"eye":[[3.4,9.5,21],[1.4,4.6,13]],"aim":[[0,1.2,0],[0.4,1.5,-6]],"fov":50}},
+    {"name":"The bus arrives","duration":3,"camera":{"eye":[[-2.7,0.7,9],[-2.5,0.9,7.4]],"aim":[[1.2,1.5,-6],[1.2,1.5,0]],"fov":46}},
+    {"name":"Past the lens","duration":2,"fadeOut":0.5,"camera":{"eye":[[-1.7,0.5,14.5],[-1.9,0.62,14]],"aim":[[1.2,1.5,2],[1.5,1.7,6]],"fov":50}}
+  ],
+  "audio":[
+    {"file":"videos/__ID__/audio/rain.wav","gain":0.5,"fadeIn":0.3,"fadeOut":0.5},
+    {"file":"videos/__ID__/audio/bus.wav","gain":0.75},
+    {"file":"videos/__ID__/audio/music.wav","gain":0.6,"fadeOut":0.8}
+  ]
+}

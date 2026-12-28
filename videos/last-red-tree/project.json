@@ -1,0 +1,27 @@
+{
+  "title": "The Last Red Tree",
+  "preset": "landscape",
+  "look": {
+    "bloom": 0,
+    "blur": 0,
+    "vignette": 0.2,
+    "saturation": 1.0,
+    "grain": 0.006
+  },
+  "scenes": [
+    {"name": "The blue valley", "duration": 5, "fadeIn": 0.7},
+    {"name": "Along the ridge", "duration": 5},
+    {"name": "The bare tree", "duration": 5},
+    {"name": "The leaf", "duration": 5},
+    {"name": "A new season", "duration": 6},
+    {"name": "The valley transformed", "duration": 4, "fadeOut": 0.7}
+  ],
+  "audio": [
+    {"file": "videos/last-red-tree/audio/piano.wav", "gain": 0.9, "length": 30, "fadeIn": 0.01, "fadeOut": 0.9},
+    {"file": "videos/last-red-tree/audio/strings.wav", "gain": 0.46, "length": 30, "fadeIn": 0.01, "fadeOut": 0.8},
+    {"file": "videos/last-red-tree/audio/magic.wav", "gain": 0.24, "length": 30, "fadeIn": 0.01, "fadeOut": 0.8},
+    {"file": "videos/last-red-tree/audio/wind.wav", "gain": 0.34, "length": 30, "fadeIn": 0.7, "fadeOut": 0.9},
+    {"file": "videos/last-red-tree/audio/birds.wav", "gain": 0.12, "length": 30, "fadeIn": 0.01, "fadeOut": 0.7},
+    {"file": "videos/last-red-tree/audio/steps.wav", "gain": 0.2, "length": 30, "fadeIn": 0.01, "fadeOut": 0.1}
+  ]
+}

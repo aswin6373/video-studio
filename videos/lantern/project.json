@@ -1,0 +1,6 @@
+{
+  "title":"Lantern study",
+  "preset":"fast",
+  "look":{"bloom":0.38,"vignette":0.5,"warmth":0.045,"saturation":1.1},
+  "scenes":[{"name":"Brass and fire","duration":5}]
+}

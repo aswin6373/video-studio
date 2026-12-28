@@ -1,0 +1,12 @@
+{
+  "title":"Fight template",
+  "template":"fight-2d",
+  "preset":"wide-fast",
+  "look":{"bloom":0.10,"vignette":0.20},
+  "scenes":[{"name":"The fight","duration":8,"fadeIn":0.3,"fadeOut":0.5}],
+  "audio":[
+    {"file":"videos/__ID__/audio/action.wav","gain":1.15},
+    {"file":"videos/__ID__/audio/wind.wav","gain":0.16,"fadeIn":0.5,"fadeOut":0.6},
+    {"file":"videos/__ID__/audio/drums.wav","gain":0.85}
+  ]
+}

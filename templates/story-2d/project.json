@@ -1,0 +1,12 @@
+{
+  "title":"Story template",
+  "template":"story-2d",
+  "preset":"wide-fast",
+  "look":{"bloom":0.12,"vignette":0.22,"warmth":0.02},
+  "scenes":[{"name":"The gift","duration":10,"fadeIn":0.6,"fadeOut":0.8}],
+  "audio":[
+    {"file":"videos/__ID__/audio/action.wav","gain":0.5},
+    {"file":"videos/__ID__/audio/wind.wav","gain":0.14,"fadeIn":0.8,"fadeOut":0.8},
+    {"file":"videos/__ID__/audio/music.wav","gain":0.75,"fadeOut":1}
+  ]
+}

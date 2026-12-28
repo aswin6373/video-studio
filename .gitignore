@@ -1,0 +1,41 @@
+# System and downloaded tools
+.DS_Store
+node_modules/
+__pycache__/
+*.log
+.env*
+
+# Made by the studio
+/temp/
+/exports/
+/backups/
+/blender/exports/
+/blender/history/
+/blender/source-models/
+*.blend[0-9]*
+
+/final-videos/LIST.md
+
+# Big media stays on your computer
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.zip
+*.dat
+
+# Your videos are private. To share one, add a line like the two examples.
+/videos/*
+!/videos/lantern/
+!/videos/last-red-tree/
+
+# Recorded moves may not be shared (Adobe Mixamo terms)
+*.fbx
+/library/moves/moves.json
+
+# A portrait used only by a private film
+rider-head.*
+/blender/references/
+/assets/licenses/makehuman-cc0.md

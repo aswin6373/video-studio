@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screening room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101414;color:#f0efea;font:14px system-ui;display:grid;height:100dvh;grid-template-rows:auto 1fr auto}
+header,footer{display:flex;align-items:center;gap:16px;padding:16px clamp(12px,3vw,54px);flex-wrap:wrap;background:#181d1d}
+b{font-size:12px;letter-spacing:.18em;color:#f3b779}select,button{background:#282e2e;border:1px solid #414747;color:inherit;padding:9px 12px;border-radius:6px;font:inherit;max-width:100%}
+button{cursor:pointer}main{min-height:0;position:relative;background:radial-gradient(ellipse,#202625,#0b0d0e)}
+canvas,video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}input{accent-color:#f3b779;flex:1}output{font-variant-numeric:tabular-nums}
+#status{margin-left:auto;color:#bbc4c2}#play{min-width:80px;background:#f3b779;color:#151817}pre{position:absolute;white-space:pre-wrap;background:#100d0c;padding:1em;max-width:95vw}pre:empty,[hidden]{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head>
+<body><header><b>SCREENING ROOM</b><select id="project" aria-label="Film"></select><select id="preset" aria-label="Resolution"></select><span id="status">Loading…</span></header>
+<main><canvas></canvas><pre></pre></main>
+<footer><button id="play">Play</button><select id="scene" aria-label="Shot"></select><input aria-label="Time" type="range" min="0" value="0" step="1"><output></output></footer>
+<script type="module" src="/engine/rendering/player.mjs"></script></body></html>

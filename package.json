@@ -1,0 +1,29 @@
+{
+  "name": "video-studio",
+  "private": true,
+  "description": "Make 2D and 3D videos from code, with an AI or by hand",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "assets:generate": "node scripts/assets.mjs",
+    "video:preview": "node scripts/video.mjs preview",
+    "video:render": "node scripts/video.mjs render",
+    "video:export": "node scripts/video.mjs export",
+    "media": "node scripts/media.mjs",
+    "test": "node --test \"tests/*.test.mjs\" \"videos/*/tests/*.test.mjs\"",
+    "video:new": "node scripts/new.mjs",
+    "video:check": "node scripts/check.mjs",
+    "video:sheet": "node scripts/sheet.mjs",
+    "moves:add": "node library/moves/add.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/darwin-arm64": "^4.1.5",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
