@@ -2,7 +2,7 @@
 
 Make videos from code: 2D stories and fights, 3D scenes, and more types as they are added. You describe the video, an AI builds it from a template, and your computer draws every frame. No paid services are needed to draw or export.
 
-![The three templates](docs/templates.jpg)
+![Three of the templates](docs/templates.jpg)
 
 ## Set up once
 
@@ -18,7 +18,7 @@ npm run setup
 
 `setup` tells you if something is missing. Made and tested on a Mac with Apple Silicon. Windows and Linux have not been tested.
 
-**2D videos with people** also need recorded human moves. They are free, but Adobe does not allow sharing them here, so you download your own: [how to add moves](library/moves/README.md). The 3D template works right away.
+**2D videos with people** also need recorded human moves. They are free, but Adobe does not allow sharing them here, so you download your own: [how to add moves](library/moves/README.md). The 3D and glass ad templates work right away.
 
 ## Make a video
 
@@ -41,6 +41,8 @@ npm run video:export -- my-video --preset landscape
 | --- | --- |
 | `fight-2d` | stickman fights and action |
 | `story-2d` | people, feelings, walking, meeting |
+| `sword-2d` | sword fights and drama |
+| `promo-glass` | ads with chats, phone screens and big words |
 | `cinematic-3d` | real-looking places and vehicles |
 
 ## Folders
@@ -54,7 +56,7 @@ npm run video:export -- my-video --preset landscape
 | `assets` | Shared 3D models, and [where everything came from](assets/licenses/README.md) |
 | `blender` | Scripts that make the 3D models |
 | `scripts`, `tests` | The commands above, and automatic checks. Run `npm test` after changing shared tools |
-| `docs` | Guides: [2D](docs/2d.md), [3D](docs/3d.md), [sound](docs/sound.md), [export](docs/exporting.md), [new templates](docs/new-template.md) |
+| `docs` | Guides: [2D](docs/2d.md), [swords](docs/swords.md), [glass ads](docs/glass.md), [3D](docs/3d.md), [sound](docs/sound.md), [export](docs/exporting.md), [new templates](docs/new-template.md) |
 | `exports` | Drafts and tests, made when you export |
 | `final-videos` | Finished videos only |
 

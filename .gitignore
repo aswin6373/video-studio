@@ -34,6 +34,7 @@ __pycache__/
 # Recorded moves may not be shared (Adobe Mixamo terms)
 *.fbx
 /library/moves/moves.json
+/library/moves/swords.json
 
 # A portrait used only by a private film
 rider-head.*

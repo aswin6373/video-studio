@@ -5,13 +5,15 @@ This folder makes videos of any type from code. Read this page, then only the on
 ## Make a video
 
 0. **First time on this computer?** Run `npm run setup`. The 2D templates need recorded moves: [library/moves](library/moves/README.md).
-1. **Understand.** Length, shape (wide, tall, square), type, mood, music, voices. Ask only what you cannot guess.
+1. **Understand.** Length, shape (wide, tall, square), type, mood, music, voices. Ask only what you cannot guess. Agree the plan before building, and show still pictures before any video.
 2. **Choose a template.** `npm run video:new -- my-id "Title" --template NAME`
 
    | Template | For | Then read |
    | --- | --- | --- |
    | `fight-2d` | stickman fights, action, sport | [docs/2d.md](docs/2d.md) |
    | `story-2d` | people, feelings, walking, meeting | [docs/2d.md](docs/2d.md) |
+   | `sword-2d` | sword fights, tears and drama by a lake or in a town | [docs/swords.md](docs/swords.md) |
+   | `promo-glass` | ads for apps and services: chats, phone screens, big words | [docs/glass.md](docs/glass.md) |
    | `cinematic-3d` | real-looking places, vehicles, products | [docs/3d.md](docs/3d.md) |
 
    Nothing fits? Start from the nearest one. All work goes in `videos/my-id/`.
@@ -27,7 +29,10 @@ This folder makes videos of any type from code. Read this page, then only the on
 - People move like humans. Use the recorded moves in [library/moves](library/moves/README.md), never invented joint angles. No two people walk alike.
 - Nothing floats, slides, jumps or glitches. Hands and feet really touch what they touch. Things are placed on something.
 - Fighters travel and change sides. They do not stay in one place.
-- Change the camera angle often and keep it moving gently. No shot longer than about 6 seconds.
+- 2D films look like films, not games: seen from the side, bright, the camera never circles people. Change the angle often and keep it moving gently, livelier in fights. No shot longer than about 6 seconds.
+- Fights: real recorded steel, deep sound, and a last strike the body answers in the same moment.
+- Each character keeps one voice and one pitch for the whole film. Feeling comes from the style, never from another voice.
+- Ads: dark modern glass, slow enough to read, chats that look real.
 - Footsteps and hits sound natural and come from the picture. Nearly silent just before the greatest moment.
 - For goosebumps use a real music track, not synthesised music. Ask the user for one they may use.
 - The length is exactly what was asked.
@@ -44,4 +49,4 @@ This folder makes videos of any type from code. Read this page, then only the on
 
 ## Map
 
-`videos/` one folder per video · `templates/` starting points · `library/moves/` recorded human moves · `engine/2d` `engine/3d` `engine/sound` tools · `assets/` shared 3D models · `docs/` guides · `exports/` drafts and tests · `final-videos/` only finished videos · `backups/` old copies, only on the owner's computer, never edit
+`videos/` one folder per video · `templates/` starting points · `library/moves/` recorded human moves · `engine/2d` `engine/3d` `engine/glass` `engine/sound` tools · `assets/` shared 3D models and steel sounds · `docs/` guides · `exports/` drafts and tests · `final-videos/` only finished videos · `backups/` old copies, only on the owner's computer, never edit

@@ -10,7 +10,7 @@ export const personLooks={
   man:{...S,skin:'#c98258',shade:'#a5613f',lit:'#e0a070',coat:['#5f93c8','#3b6ca6','#244a7c'],leg:'#2a3350',legFar:'#1c2340',hair:'#1d1626',hairDark:'#120d1a',scarf:['#f2c14e','#c98a24'],sleeve:'#4c80b8',sleeveFar:'#2c568c'},
   girl:{...S,skin:'#d99468',shade:'#b46f4a',lit:'#eeb488',coat:['#ffe08a','#f7b84a','#d8872c'],leg:'#5a3a6c',legFar:'#452c56',hair:'#1f1420',hairDark:'#140c16',scarf:['#3fb8a0','#238070'],sleeve:'#fbc863',sleeveFar:'#cf8a34',child:true,bun:true}
 }
-export function drawPerson(g,f,c,t,{solve,mood}){
+export function drawPerson(g,f,c,t,{solve,mood,talk=0}){
   const k=typeof f.look==='string'?personLooks[f.look]:f.look;if(!k)throw Error('No look called '+f.look)
   const q=solve(c)[f.id],H=f.H,face=q.face,turn=mix(.42,1,q.o.C),[hx,hy]=q.hip,L=p=>[(p[0]-hx)*face,p[1]-hy],feel=mood||'calm',ground=f.ground
   const r=H*(k.child?.104:.072),neck=L(q.neck),top=[neck[0],neck[1]+H*.012],air=wind(hx,t),before=L(solve(Math.max(0,c-.12))[f.id].hip)
@@ -48,10 +48,13 @@ export function drawPerson(g,f,c,t,{solve,mood}){
   g.beginPath();g.moveTo(-r*.2,-r*.98);g.bezierCurveTo(r*.5,-r*1.05,r*.9,-r*.62,r*.9,-r*.2);g.bezierCurveTo(r*.92,-r*.06,r*1.13,r*.1,r*1.08,r*.2)
   g.bezierCurveTo(r*1.05,r*.29,r*.9,r*.25,r*.9,r*.36);g.bezierCurveTo(r*.94,r*.7,r*.62,r*.95,r*.18,r*.95);g.bezierCurveTo(-r*.6,r*.95,-r*.98,r*.45,-r*.98,-r*.05);g.bezierCurveTo(-r*.98,-r*.6,-r*.7,-r*.95,-r*.2,-r*.98);g.closePath()
   const skin=g.createLinearGradient(r,-r*.6,-r*.7,r*.8);skin.addColorStop(0,k.lit);skin.addColorStop(.5,k.skin);skin.addColorStop(1,k.shade);g.fillStyle=skin;g.fill();dab(g,'#ff5a58',r*.48,r*.38,r*.34,r*.24,.4)
-  const blink=((t+f.phase*3.1)%3.7)<.13?.12:1,smile=feel==='happy'?1:feel==='sad'?-1:0;g.strokeStyle=g.fillStyle=k.line;g.lineCap='round'
-  if(smile>0||k.beard){g.lineWidth=r*.09;g.beginPath();g.arc(r*.55,r*.04,r*.16,Math.PI*1.12,Math.PI*1.9);g.stroke()}else{g.beginPath();g.ellipse(r*.56,-r*.02,r*.085,r*.14*blink,0,0,7);g.fill()}
-  g.lineWidth=r*.065;g.beginPath();g.moveTo(r*.46,-r*(.32+.10*Math.max(0,-smile)));g.quadraticCurveTo(r*.6,-r*.4,r*.74,-r*.31);g.stroke()
-  if(!k.beard){g.lineWidth=r*.07;g.beginPath();g.moveTo(r*.58,r*(.5-.03*smile));g.quadraticCurveTo(r*.7,r*(.55+.09*smile),r*.85,r*(.49-.05*smile));g.stroke()}
+  const blink=((t+f.phase*3.1)%3.7)<.13?.12:1,smile=feel==='happy'?1:feel==='sad'||feel==='crying'?-1:0,open=clamp(talk);g.strokeStyle=g.fillStyle=k.line;g.lineCap='round'
+  if(feel==='crying'){g.lineWidth=r*.09;g.beginPath();g.arc(r*.55,-r*.12,r*.16,Math.PI*.12,Math.PI*.88);g.stroke()}else if(smile>0||k.beard){g.lineWidth=r*.09;g.beginPath();g.arc(r*.55,r*.04,r*.16,Math.PI*1.12,Math.PI*1.9);g.stroke()}else{g.beginPath();g.ellipse(r*.56,-r*.02,r*.085,r*.14*blink,0,0,7);g.fill()}
+  g.lineWidth=r*(feel==='angry'?.09:.065);g.beginPath();if(feel==='angry'){g.moveTo(r*.40,-r*.42);g.quadraticCurveTo(r*.6,-r*.34,r*.80,-r*.20)}else{g.moveTo(r*.46,-r*(.32+.10*Math.max(0,-smile)));g.quadraticCurveTo(r*.6,-r*.4,r*.74,-r*.31)}g.stroke()
+  if(open>.06){ // A speaking mouth: dark inside, a hint of tongue, wider and taller with the voice.
+    const mx=r*.73,my=r*(.53+.05*open),mw=r*(.13+.05*open),mh=r*(.035+.17*open)
+    g.save();g.beginPath();g.ellipse(mx,my,mw,mh,.06-.12*smile,0,7);g.fillStyle='#4a1026';g.fill();g.clip();g.fillStyle='#e0566a';g.beginPath();g.ellipse(mx-r*.03,my+mh*.95,mw*.8,mh*.6,0,0,7);g.fill();g.restore()
+  }else if(!k.beard){g.lineWidth=r*.07;g.beginPath();g.moveTo(r*.58,r*(.5-.03*smile));g.quadraticCurveTo(r*.7,r*(.55+.09*smile),r*.85,r*(.49-.05*smile));g.stroke()}
   g.fillStyle=k.shade;g.beginPath();g.ellipse(-r*.14,r*.14,r*.15,r*.21,-.1,0,7);g.fill()
   g.fillStyle=k.hair;g.beginPath();g.moveTo(r*.56,-r*.72);g.bezierCurveTo(r*.1,-r*1.36,-r*.98,-r*1.2,-r*1.1,-r*.16);g.bezierCurveTo(-r*1.16,r*.4,-r*.9,r*.78,-r*.5,r*.86);g.bezierCurveTo(-r*.6,r*.5,-r*.38,r*.2,-r*.25,-r*.02);g.bezierCurveTo(-r*.05,-r*.38,r*.3,-r*.42,r*.56,-r*.72);g.closePath();g.fill()
   g.save();g.clip();dab(g,k.beard?'#fff4e6':'#5a3f92',-r*.2,-r*.8,r*.6,r*.24,.5,-.35);g.restore();g.restore()

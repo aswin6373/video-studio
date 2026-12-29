@@ -1,0 +1,12 @@
+{
+  "title":"Sword template",
+  "template":"sword-2d",
+  "preset":"wide-fast",
+  "look":{"bloom":0.05,"vignette":0.22},
+  "scenes":[{"name":"The duel","duration":10,"fadeIn":0.3,"fadeOut":0.5}],
+  "audio":[
+    {"file":"videos/__ID__/audio/action.wav","gain":1.4},
+    {"file":"videos/__ID__/audio/wind.wav","gain":0.16,"fadeIn":0.5,"fadeOut":0.6},
+    {"file":"videos/__ID__/audio/drums.wav","gain":1}
+  ]
+}
