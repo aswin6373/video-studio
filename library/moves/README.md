@@ -27,6 +27,12 @@ Longer combos to play with `do`: Flying Knee Punch Combo 2.7 s, +2.2 · Knee Jab
 
 **Defence and movement:** Right Block (up after .35 s) · Dodging 2.2 s · Esquiva 1 4.6 s, low capoeira dodge · Fighting Idle (use `guardUp`) · Backflip 2.15 s, stays in place, then `.stand(start + 2.15)`, keep 250 units of free space · Run To Flip 2.2 s · Sprinting Forward Roll 1.2 s, +3.2 · Getting Up 2.7 s, from lying on the back
 
+## Swords
+
+Kept in `swords.json`, for `sword-2d` only. Use the short names in [docs/swords.md](../../docs/swords.md), or a file of the pack as `'@great sword slash (3)'`. Also: Thrust Slash · Hard Landing · Kneeling Down · Crouch Idle 03 Looking Over · Unarmed Idle Looking Ver. 1.
+
+First time: on Mixamo search **Great Sword Pack**, download it (FBX Binary, Without Skin, 60 fps) as `Great Sword Pack.zip` into `library/moves/source/`, with the five single moves above and, for the template, Sprinting Forward Roll, Running Turn 180 and Injured Walk Backwards. Run `npm run moves:add`, then `npm run moves:swords`.
+
 ## First time
 
 The moves are not included, because Adobe's terms do not allow sharing the raw files. Adding your own is free:
@@ -47,4 +53,4 @@ Add `Fast Run` for running. If your clip has another name, rename the file to th
 
 The user downloads it from Mixamo (free Adobe account): FBX Binary, Without Skin, 60 fps, "In Place" off. Put it in `library/moves/source/`, run `npm run moves:add`, add a line above. For a new attack also add its landing time to `BLOWS` in `engine/2d/story.mjs`.
 
-Mixamo's terms allow the moves inside videos. Do not publish the raw files or `moves.json`: both are kept out of Git.
+Mixamo's terms allow the moves inside videos. Do not publish the raw files, `moves.json` or `swords.json`: all are kept out of Git.

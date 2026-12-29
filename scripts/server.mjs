@@ -32,7 +32,7 @@ export async function serve(port=0,receive) {
       }
       const path=url.pathname==='/'?'/engine/rendering/index.html':decodeURIComponent(url.pathname)
       if (path.includes('/source-audio/') || path.includes('/original/')) return fail(404)
-      if (path!=='/library/moves/moves.json' && !/^\/(engine|assets|videos|node_modules\/three\/(build|examples\/jsm))\//.test(path)) return fail(404)
+      if (!/^\/library\/moves\/(moves|swords)\.json$/.test(path) && !/^\/(engine|assets|videos|node_modules\/three\/(build|examples\/jsm))\//.test(path)) return fail(404)
       const type=types[extname(path)], file=resolve('.'+path)
       if (!type || !file.startsWith(process.cwd()+'/') || !existsSync(file) || realpathSync(file)!==file || path.includes('..')) return fail(404)
       const {size}=statSync(file)

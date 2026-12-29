@@ -17,7 +17,8 @@
     "video:new": "node scripts/new.mjs",
     "video:check": "node scripts/check.mjs",
     "video:sheet": "node scripts/sheet.mjs",
-    "moves:add": "node library/moves/add.mjs"
+    "moves:add": "node library/moves/add.mjs",
+    "moves:swords": "node library/moves/swords.mjs"
   },
   "dependencies": {
     "three": "^0.180.0"
